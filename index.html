@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Hamyon - Shaxsiy Moliya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <h1>💳 Online Hamyon</h1>
+      <p>Oylik daromad va xarajatlar hisob-kitobi</p>
+    </header>
+
+    <div class="cards-grid">
+      <div class="card balance">
+        <h3>Umumiy Balans</h3>
+        <p id="totalBalance">0 so'm</p>
+      </div>
+      <div class="card income">
+        <h3>Tushum (Daromad)</h3>
+        <p id="totalIncome">+0 so'm</p>
+      </div>
+      <div class="card expense">
+        <h3>Xarajat</h3>
+        <p id="totalExpense">-0 so'm</p>
+      </div>
+    </div>
+
+    <div class="section form-section">
+      <h2>Yangi Amaliyot Qo'shish</h2>
+      <form id="transactionForm">
+        <div class="input-group">
+          <input type="text" id="descInput" placeholder="Tavsif (masalan: Maosh, Oziq-ovqat)" required>
+        </div>
+        <div class="input-group">
+          <input type="number" id="amountInput" placeholder="Summa (so'mda)" min="1" required>
+        </div>
+        <div class="input-group">
+          <select id="typeInput">
+            <option value="income">Tushum (Daromad)</option>
+            <option value="expense">Xarajat</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <select id="categoryInput">
+            <option value="Maosh">💼 Maosh / Biznes</option>
+            <option value="Oziq-ovqat">🛒 Oziq-ovqat</option>
+            <option value="Transport">🚕 Transport / Yoqilg'i</option>
+            <option value="Kommunal">🏠 Kommunal / Kvartira</option>
+            <option value="Kuyinmachoq">🎮 Boshqa / Ko'ngilochar</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-add">Qo'shish</button>
+      </form>
+    </div>
+
+    <div class="section history-section">
+      <div class="history-header">
+        <h2>Amaliyotlar Tarixi</h2>
+        <button onclick="clearAllData()" class="btn-clear">Tarixni tozalash</button>
+      </div>
+      <ul class="transaction-list" id="transactionList">
+        </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
